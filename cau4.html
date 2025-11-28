@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý điện thoại</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    li {
+        margin: 5px 0;
+        padding: 5px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    input {
+        padding: 5px;
+        margin: 5px 0;
+    }
+
+    button {
+        padding: 5px 10px;
+    }
+</style>
+<body>
+<h2>Thêm điện thoại mới</h2>
+
+<form id="formThem">
+    Mã: <input type="text" id="ma" required><br>
+    Tên: <input type="text" id="ten" required><br>
+    Hãng: <input type="text" id="hang" required><br>
+    Giá: <input type="number" id="gia" required><br>
+    <button type="submit">Thêm điện thoại</button>
+</form>
+
+<h2>Danh sách điện thoại</h2>
+<div id="danhSach"></div>
+
+<script>
+    class DienThoai {
+        constructor(ma, ten, hang, gia) {
+            this.ma = ma;
+            this.ten = ten;
+            this.hang = hang;
+            this.gia = gia;
+        }
+
+        getMa() {
+            return this.ma;
+        }
+
+        getTen() {
+            return this.ten;
+        }
+
+        getHang() {
+            return this.hang;
+        }
+
+        getGia() {
+            return this.gia;
+        }
+
+        setMa(ma) {
+            this.ma = ma;
+        }
+
+        setTen(ten) {
+            this.ten = ten;
+        }
+
+        setHang(hang) {
+            this.hang = hang;
+        }
+
+        setGia(gia) {
+            this.gia = gia;
+        }
+
+        toString() {
+            return `Mã: ${this.ma},
+            Tên: ${this.ten},
+            Hãng: ${this.hang},
+            Giá: ${this.gia.toLocaleString('vi-VN')} VND`;
+        }
+    }
+
+    let dsDienThoai = [
+        new DienThoai("DT01", "iPhone 17 Pro 1TB", "Apple", 37_999_000),
+        new DienThoai("DT02", "Galaxy S25 ultra", "Samsung", 35_899_000),
+        new DienThoai("DT03", "Oppo Reno14", "Oppo", 27_499_000)
+    ];
+
+    function hienThiDanhSach() {
+        dsDienThoai.sort((a, b) => a.ten.localeCompare(b.ten));
+        let noiDungDanhSach = "<ul>";
+        for (let dt of dsDienThoai) {
+            noiDungDanhSach += `<li>${dt.toString()}</li>`;
+        }
+        noiDungDanhSach += "</ul>";
+        document.getElementById("danhSach").innerHTML = noiDungDanhSach;
+    }
+
+    document.getElementById("formThem").addEventListener("submit", function (e) {
+        e.preventDefault();
+        let ma = document.getElementById("ma").value;
+        let ten = document.getElementById("ten").value;
+        let hang = document.getElementById("hang").value;
+        let gia = Number(document.getElementById("gia").value);
+
+        let dt = new DienThoai(ma, ten, hang, gia);
+        dsDienThoai.push(dt);
+        hienThiDanhSach();
+        this.reset();
+    });
+
+    hienThiDanhSach();
+</script>
+</body>
+</html>

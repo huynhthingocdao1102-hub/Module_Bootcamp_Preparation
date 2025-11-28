@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hiệu của Tổng các số chẵn và Tổng các số lẻ</title>
+</head>
+<body>
+<script>
+    let n = parseInt(prompt("Nhập số lượng phần tử của mảng (n <= 20):"));
+    if (n > 20 || n <= 0) {
+        alert("Số phần tử không hợp lệ!");
+    } else {
+        let arr = [];
+        for (let i = 0; i < n; i++) {
+            arr.push(parseInt(prompt("Nhập phần tử thứ " + (i + 1) + ":")));
+        }
+        document.write("Mảng vừa nhập: [" + arr.join(", ") + "]<br>");
+        let sumEven = 0, sumOdd = 0;
+        for (let i = 0; i < n; i++) {
+            if (arr[i] % 2 === 0) sumEven += arr[i];
+            else sumOdd += arr[i];
+        }
+        document.write("Kết quả: (" + sumEven + ") - (" + sumOdd + ") = " + (sumEven - sumOdd));
+    }
+</script>
+</body>
+</html>
